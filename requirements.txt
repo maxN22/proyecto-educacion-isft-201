@@ -1,0 +1,7 @@
+streamlit
+pandas
+pyarrow
+reportlab
+mysql-connector-python
+python-dotenv
+pillow
