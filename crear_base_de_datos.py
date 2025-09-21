@@ -31,7 +31,7 @@ CREATE TABLE IF NOT EXISTS pais (
 );
 
 CREATE TABLE IF NOT EXISTS provincia_estado (
-    id_provincia INTEGER DEFAULT nextval('sec_provincia') PRIMARY KEY,
+    id_provincia INTEGER DEFAULT nextval('sec_provincia')  PRIMARY KEY,
     nombre_provincia VARCHAR(50) NOT NULL,
     fk_pais INTEGER NOT NULL,
     FOREIGN KEY (fk_pais) REFERENCES pais(id_pais)
@@ -65,7 +65,7 @@ CREATE TABLE IF NOT EXISTS persona (
     apellido_persona VARCHAR(45) NOT NULL,
     dni_persona INTEGER NOT NULL,
     fecha_nac_persona DATE NOT NULL,
-    genero_persona VARCHAR(1) NOT NULL CHECK (genero_persona IN ('M','F','O')),
+    genero_persona VARCHAR(1) NOT NULL CHECK genero_persona IN ('M','F','O')),
     email_persona VARCHAR(60),
     contraseña_persona VARCHAR(70),
     fk_direccion INTEGER NOT NULL,
@@ -151,9 +151,9 @@ CREATE TABLE IF NOT EXISTS alumno_has_catedra (
     FOREIGN KEY (fk_alumno) REFERENCES alumno(matricula_alumno)
 );
 
-CREATE TABLE IF NOT EXISTS categoria_nota (
+CREATE TABLE IF NOT EXISTS categoria_calificacion (
     id_categoria INTEGER DEFAULT nextval('sec_categoria_nota') PRIMARY KEY,
-    nomber_categoria VARCHAR(60)
+    nombre_categoria VARCHAR(60)
 );
 
 CREATE TABLE IF NOT EXISTS directivo (
@@ -182,7 +182,7 @@ CREATE TABLE IF NOT EXISTS calificacion (
     FOREIGN KEY (fk_catedra) REFERENCES catedra(id_catedra),
     FOREIGN KEY (fk_directivo) REFERENCES directivo(matricula_directivo),
     FOREIGN KEY (fk_alumno) REFERENCES alumno(matricula_alumno),
-    FOREIGN KEY (fk_categoria) REFERENCES categoria_nota(id_categoria)
+    FOREIGN KEY (fk_categoria) REFERENCES categoria_calificacion(id_categoria)
 );
 """
 

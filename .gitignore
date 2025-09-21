@@ -8,6 +8,7 @@ __pycache__/
 venv/
 env/
 .vscode/
+.plataforma-educacion-terciaria-ISFT-200/
 
 # Archivos de configuración
 *.log
