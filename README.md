@@ -665,7 +665,7 @@ print(objeto_alumno.obtener_alumnos())
 ```
 
 ## archivo_pais_comentado.py
-```
+```python
 import duckdb
 # 👉 L1: Importa la biblioteca estándar o de terceros para usar sus funciones.
 import pandas as pd
