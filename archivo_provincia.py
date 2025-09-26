@@ -100,8 +100,3 @@ class ComponentesProvincia():
                 else:
                     st.error('Falta ingresar el nombre de la provincia/estado/departamento')
                     time.sleep(2)
-
-
-objeto_provincia = ComponentesProvincia()
-objeto_provincia.visualizar_provincias()
-objeto_provincia.ingresar_provincias()
