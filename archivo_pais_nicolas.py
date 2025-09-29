@@ -59,11 +59,11 @@ class ComponentesPais:
             df_paises = df_paises[df_paises['Nombre'].str.contains(busqueda_paises, case=False, na=False)]
 
             diccionario_seleccion = st.dataframe(df_paises,
-                                                 height=250,
-                                                 use_container_width=True,
-                                                 selection_mode="single-row",
-                                                 on_select="rerun",
-                                                 hide_index=True)
+                                                height=250,
+                                                use_container_width=True,
+                                                selection_mode="single-row",
+                                                on_select="rerun",
+                                                hide_index=True)
             
             indice_seleccionado = diccionario_seleccion['selection']['rows'][0] if diccionario_seleccion['selection']['rows'] else -1
 
@@ -89,7 +89,6 @@ class ComponentesPais:
 # ================================================
 # Nueva clase para reportes con JOIN
 # ================================================
-
 class ReportesPaises:
     def __init__(self, ruta_db = ruta):
         self.ruta_db = ruta_db
@@ -121,13 +120,8 @@ def main():
     objeto_pais = ComponentesPais()
     objeto_reporte = ReportesPaises()
 
-    # Mostramos el reporte en una barra lateral
-    st.sidebar.header("📊 Reporte por País")
-    df_provincias = objeto_reporte.provincias_por_pais()
-    if not df_provincias.empty:
-        st.sidebar.dataframe(df_provincias, use_container_width=True, hide_index=True)
-    else:
-        st.sidebar.warning("No hay provincias registradas para generar el reporte.")
+
+
 
     columna_agregar_pais, columna_visualizar_pais = st.columns([1.5, 2])
 
@@ -136,6 +130,12 @@ def main():
 
     with columna_visualizar_pais:
         objeto_pais.visualizar_paises()
+        df_provincias = objeto_reporte.provincias_por_pais()
+    
+    if not df_provincias.empty:
+        st.dataframe(df_provincias, use_container_width=True, hide_index=True)
+    else:
+        st.warning("No hay provincias registradas para generar el reporte.")
 
 if __name__ == "__main__":
     main()
