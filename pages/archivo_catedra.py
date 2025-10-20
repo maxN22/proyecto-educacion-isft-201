@@ -46,7 +46,7 @@ class ComponentesCatedra:
     def formulario_editar_catedra(self, serie_catedra):
         nombre_actual = serie_catedra.loc["Nombre Cátedra"]
         carrera_actual = serie_catedra.loc["Carrera"]
-        id_carrera_actual = serie_catedra.loc["ID Carrera"]
+        id_carrera_actual = int(serie_catedra.loc["ID Carrera"])
 
         st.subheader(f"Editando la Cátedra: {nombre_actual}")
         
@@ -60,7 +60,7 @@ class ComponentesCatedra:
             if nuevo_nombre:
                 id_catedra = int(serie_catedra.loc["ID Cátedra"])
                 nueva_fk_carrera = self.carreras.loc[self.carreras["nombre_carrera"] == nueva_carrera_nombre, "id_carrera"].iloc[0]
-                self.db.actualizar_catedra(id_catedra, nuevo_nombre, nueva_fk_carrera)
+                self.db.actualizar_catedra(id_catedra, nuevo_nombre, int(nueva_fk_carrera))
                 st.success("La cátedra se actualizó correctamente ✅")
                 time.sleep(1.5)
                 st.rerun()
@@ -123,7 +123,7 @@ def main():
     )
     
     st.title("Sistema de Gestión de Cátedras")
-    st.image('https://mermaid.ink/img/p-eyJyZXF1aXJlbWVudHMiOnsidGhlbWUiOiJkZWZhdWx0In0sInR5cGUiOiJzZXF1ZW5jZSIsImNvZGUiOiJzZXF1ZW5jZURpYWdyYW0KVGlsZSBJbnRlcmZheiBkZSBBZ3JlZ2FyIENhdGVkcmFzXG5cblBhcnRpY2lwYW50IHN0cmVhbWxpdCBhcyBTdHJlYW1saXQgQXBwXG5cbmFjdGl2YXRlIFN0cmVhbWxpdCBBcHAgY29uIFNlcnZlclxuXG5TdHJlYW1saXQgQXBwLT4-RHVja0RCOiBpbnNlcnRhciBjYXRlZHJhIChjb24gbm9tYnJlKSBlbiBsYSB0YWJsYSBjYXRlZHJhXG5cbnBhcnRpY2lwYW50IChjcmVhdGUgc29tZS4uLikgcGFyYSAuc29tZSBzdHJlYW1saXQgY29tcG9uZW50XG5cblN0cmVhbGl0IEFwcC0-PkR1Y2tEQjogc2VsZWN0YXIgc29tZSBjb21wb25lbnQgdG8gc2hvd1xuXG5TdHJlYW1saXQgQXBwLT4-RHVja0RCOiB1cGRhdGVhciBjYXRlZHJhIChjb24gbm9tYnJlIHkgaWQgYWN0dWFsKSBlbiBsYSB0YWJsYSBlZGl0YXIuXG5cbmxvb3AgRGVidWc6IFZpc2l0YWxpemFjYSBsb3MgZGF0b3NcbkVuZCBzb24=', width=700)
+    # st.image('https://mermaid.ink/img/p-eyJyZXF1aXJlbWVudHMiOnsidGhlbWUiOiJkZWZhdWx0In0sInR5cGUiOiJzZXF1ZW5jZSIsImNvZGUiOiJzZXF1ZW5jZURpYWdyYW0KVGlsZSBJbnRlcmZheiBkZSBBZ3JlZ2FyIENhdGVkcmFzXG5cblBhcnRpY2lwYW50IHN0cmVhbWxpdCBhcyBTdHJlYW1saXQgQXBwXG5cbmFjdGl2YXRlIFN0cmVhbWxpdCBBcHAgY29uIFNlcnZlclxuXG5TdHJlYW1saXQgQXBwLT4-RHVja0RCOiBpbnNlcnRhciBjYXRlZHJhIChjb24gbm9tYnJlKSBlbiBsYSB0YWJsYSBjYXRlZHJhXG5cbnBhcnRpY2lwYW50IChjcmVhdGUgc29tZS4uLikgcGFyYSAuc29tZSBzdHJlYW1saXQgY29tcG9uZW50XG5cblN0cmVhbGl0IEFwcC0-PkR1Y2tEQjogc2VsZWN0YXIgc29tZSBjb21wb25lbnQgdG8gc2hvd1xuXG5TdHJlYW1saXQgQXBwLT4-RHVja0RCOiB1cGRhdGVhciBjYXRlZHJhIChjb24gbm9tYnJlIHkgaWQgYWN0dWFsKSBlbiBsYSB0YWJsYSBlZGl0YXIuXG5cbmxvb3AgRGVidWc6IFZpc2l0YWxpemFjYSBsb3MgZGF0b3NcbkVuZCBzb24=', width=700)
     
     objeto_catedra = ComponentesCatedra()
 

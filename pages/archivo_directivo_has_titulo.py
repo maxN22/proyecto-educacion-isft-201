@@ -2,7 +2,7 @@ import duckdb
 import pandas as pd
 import streamlit as st
 import os
-from archivo_directivo import Directivo
+from pages.archivo_directivo import Directivo
 import time
 #CREATE TABLE IF NOT EXISTS directivo_has_titulo (
 #    fk_matricula_directivo VARCHAR(45) NOT NULL,

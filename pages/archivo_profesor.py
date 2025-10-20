@@ -3,10 +3,10 @@ import pandas as pd
 import streamlit as st
 from datetime import datetime
 
-from archivo_pais import Pais
-from archivo_persona import Persona
-from archivo_provincia import Provincia
-from archivo_ciudad import Ciudad
+from ubicaciones.archivo_pais import Pais
+from pages.archivo_persona import Persona
+from ubicaciones.archivo_provincia import Provincia
+from ubicaciones.archivo_ciudad import Ciudad
 
 class Profesor(Persona):
     def __init__(self, ruta_db="repositorio/db_educacion.duckdb"):

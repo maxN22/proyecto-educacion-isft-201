@@ -2,7 +2,7 @@ import duckdb
 import pandas as pd
 import streamlit as st
 import os
-from archivo_pais import Pais
+from ubicaciones.archivo_pais import Pais
 import time
 
 # Clase para manejar la conexión y operaciones con la tabla 'provincia'
@@ -21,6 +21,18 @@ class Provincia:
                     JOIN pais ON  provincia_estado.fk_pais = pais.id_pais"""
         df_provincia = self.conn.execute(query).fetchdf()
         return df_provincia
+
+    def obtener_provincias_por_pais(self, fk_pais):
+        query = """SELECT
+                        provincia_estado.id_provincia as 'ID Provincia', 
+                        provincia_estado.nombre_provincia as 'Provincia',
+                        pais.nombre_pais as 'País'
+                    FROM provincia_estado
+                    JOIN pais ON  provincia_estado.fk_pais = pais.id_pais
+                    WHERE fk_pais = ?"""
+        df_provincia = self.conn.execute(query, (fk_pais,)).fetchdf()
+        return df_provincia
+
 
     def insertar_provincia(self, nombre_provincia, clave_pais):
         query = "Insert into provincia_estado (nombre_provincia, fk_pais) values (?,?)"
@@ -43,8 +55,11 @@ class ComponentesProvincia():
         txt_editar_provincia = st.text_input("Modificar la provincia/estado/departamento:", value = nombre_provincia)
         tupla_editar_pais = tuple(diccionario_pais.keys())
         indice_pais = tupla_editar_pais.index(nombre_pais)
+        
         editar_pais = st.selectbox("Ingresar Pais: ", tupla_editar_pais, index = indice_pais)
+        
         id_pais_seleccionado = diccionario_pais[editar_pais]
+        
         if st.button('Guardar Provincia'):
             if txt_editar_provincia:
                 #def actualizar_provincia(self, nom_provincia, id_provincia, id_pais):
@@ -91,12 +106,18 @@ class ComponentesProvincia():
             selector_pais = st.selectbox('Seleccionar un país: ',tupla_paises)
             id_pais = diccionario_paises[selector_pais]
             #if st.button('Agregar'):
-            if st.form_submit_button("Agregar Provincia"):
+            if st.form_submit_button("Agregar"):
                 if txt_provincia:
                     self.db_provincia.insertar_provincia(txt_provincia,id_pais)
-                    st.success('Provincia Agregada')
+                    st.success('Provincia/Estado/Departamento Agregado')
                     time.sleep(1.5)
                     st.rerun()
                 else:
                     st.error('Falta ingresar el nombre de la provincia/estado/departamento')
                     time.sleep(2)
+
+
+def main_provincia():
+    objeto_provincia = ComponentesProvincia()
+    objeto_provincia.ingresar_provincias()
+    objeto_provincia.visualizar_provincias()

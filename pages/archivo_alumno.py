@@ -2,7 +2,7 @@ import duckdb
 import pandas as pd
 import streamlit as st
 import os
-from archivo_pais import Pais
+from pages.ubicaciones.archivo_pais import Pais
 import time
 
 
